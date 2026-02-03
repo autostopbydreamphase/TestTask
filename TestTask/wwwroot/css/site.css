@@ -1,0 +1,173 @@
+/* ===== Œ—ÕŒ¬Õ€≈ ÷¬≈“¿ ===== */
+:root {
+    --primary: #6366f1; /* ËÌ‰Ë„Ó */
+    --primary-dark: #4f46e5;
+    --accent: #22c55e; /* ÁÂÎ∏Ì˚È */
+    --danger: #ef4444; /* Í‡ÒÌ˚È */
+    --bg: #f5f7fb;
+    --card: #ffffff;
+    --text: #1f2937;
+    --muted: #6b7280;
+}
+
+/* ===== Œ¡Ÿ»≈ —“»À» ===== */
+body {
+    background: var(--bg);
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    color: var(--text);
+    padding: 40px;
+}
+
+h2 {
+    margin-bottom: 20px;
+}
+
+/* =====  ÕŒœ » ===== */
+button {
+    border: none;
+    border-radius: 12px;
+    padding: 8px 14px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.25s ease;
+}
+
+.btn-add {
+    background: var(--primary);
+    color: white;
+    margin-bottom: 20px;
+}
+
+    .btn-add:hover {
+        background: var(--primary-dark);
+        transform: translateY(-2px);
+    }
+
+/* ===== “¿¡À»÷¿ ===== */
+table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    background: var(--card);
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    overflow: hidden;
+}
+
+th {
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: white;
+    padding: 14px;
+    text-align: left;
+}
+
+td {
+    padding: 14px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+tr:last-child td {
+    border-bottom: none;
+}
+
+tr:hover {
+    background: #f1f5f9;
+}
+
+/* =====  ÕŒœ » ¬ “¿¡À»÷≈ ===== */
+td button {
+    background: #e5e7eb;
+}
+
+    td button:hover {
+        background: var(--primary);
+        color: white;
+        transform: scale(1.05);
+    }
+
+td form button {
+    background: var(--danger);
+    color: white;
+}
+
+    td form button:hover {
+        opacity: 0.85;
+    }
+
+/* ===== «¿“≈ÃÕ≈Õ»≈ ‘ŒÕ¿ ===== */
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.45);
+    backdrop-filter: blur(3px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    z-index: 1000; 
+}
+
+    .overlay.active {
+        opacity: 1;
+        pointer-events: all;
+    }
+
+/* ===== POPUP ===== */
+.popup {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    background: var(--card);
+    padding: 24px;
+    width: 340px;
+    border-radius: 20px;
+    transform: translate(-50%, -50%) scale(0.9);
+    box-shadow: 0 25px 50px rgba(0,0,0,0.25);
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.3s ease;
+    z-index: 1001; 
+}
+
+    .popup.active {
+        opacity: 1;
+        pointer-events: all;
+        transform: translate(-50%, -50%) scale(1);
+    }
+
+    /* ===== ‘Œ–Ã¿ ===== */
+    .popup form {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .popup input {
+        padding: 10px 12px;
+        border-radius: 10px;
+        border: 1px solid #d1d5db;
+        font-size: 14px;
+    }
+
+        .popup input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+    /* =====  ÕŒœ » POPUP ===== */
+    .popup button[type="submit"] {
+        background: var(--accent);
+        color: white;
+    }
+
+        .popup button[type="submit"]:hover {
+            opacity: 0.9;
+        }
+
+    .popup button[type="button"] {
+        background: #e5e7eb;
+    }
+
+/* ===== — –€“»≈ ===== */
+.hidden {
+    display: none;
+}

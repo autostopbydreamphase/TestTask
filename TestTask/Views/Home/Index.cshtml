@@ -1,0 +1,67 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+@model List<TestTask.Models.Contact>
+
+<h2>📇 Контакты</h2>
+
+<button class="btn-add" onclick="openAdd()">➕ Добавить</button>
+
+<table>
+    <tr>
+        <th>Имя</th>
+        <th>Телефон</th>
+        <th>Должность</th>
+        <th>Дата рождения</th>
+        <th></th>
+    </tr>
+
+    @foreach (var c in Model)
+    {
+        <tr>
+            <td>@c.Name</td>
+            <td>@c.MobilePhone</td>
+            <td>@c.JobTitle</td>
+            <td>@(c.BirthDate?.ToShortDateString() ?? "—")</td>
+            <td>
+                <button data-id="@c.Id"
+                        data-name="@c.Name"
+                        data-phone="@c.MobilePhone"
+                        data-job="@c.JobTitle"
+                        data-birth="@(c.BirthDate?.ToString("yyyy-MM-dd"))"
+                        onclick="openEdit(this)">
+                    ✏️
+                </button>
+
+                <form method="post" asp-action="Delete">
+                    <input type="hidden" name="id" value="@c.Id" />
+                    <button>🗑</button>
+                </form>
+            </td>
+        </tr>
+    }
+</table>
+<div id="overlay" class="overlay" onclick="closePopup()"></div>
+
+<div id="popup" class="popup">
+    <form asp-controller="Home"
+          asp-action="Create"
+          method="post"
+          id="contactForm">
+
+        <input type="hidden" name="Id" id="Id" />
+
+        <input name="Name" placeholder="Имя" required />
+        <input name="MobilePhone" placeholder="Телефон" required />
+        <input name="JobTitle" placeholder="Должность" />
+        <input name="BirthDate" type="date" />
+
+        <button type="submit">💾 Сохранить</button>
+        <button type="button" onclick="closePopup()">❌</button>
+    </form>
+</div>
+
+@* @section Scripts {
+    <script src="~/js/site.js"></script>
+} *@
